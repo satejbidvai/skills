@@ -28,7 +28,7 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
    - Which areas of the codebase it touches
    - Any focus context the user gave
 
-3. **Spawn review sub-agents in parallel.** If the PR changes no application source (only CI, config, scripts, or docs), skip this step and review the diff yourself with the same severity tags. Test files count as application source. Each sub-agent gets the Voice block word for word, the intent brief, the path of its diff file, the shared severity and format definitions below, and only the review rules for its domain.
+3. **Spawn review sub-agents in parallel.** If the PR changes no application source (only CI, config, scripts, or docs), skip this step and review the diff yourself with the same severity tags. Test files count as application source. Also skip it for a small PR (~150 changed lines, ~3 files): review both diffs with all the rule sets below and do the Architecture Agent's search yourself. Each sub-agent gets the Voice block word for word, the intent brief, the path of its diff file, the shared severity and format definitions below, and only the review rules for its domain.
    - **Code Quality Agent**: `pr-review-src.txt` + Code Quality Rules
    - **Intent & UX Agent**: `pr-review-src.txt` + Intent & UX Rules
    - **Testing Agent**: `pr-review-test.txt` + Testing Rules. **Skip it if the PR has no test files.**
