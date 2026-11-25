@@ -9,9 +9,9 @@ Review a pull request against my review standards using specialized sub-agents t
 
 **Work directory**: `{dir}` is the absolute path of your scratchpad directory (`/tmp` if you have none).
 
-**Voice** — include in every sub-agent prompt:
+**Voice**: include in every sub-agent prompt:
 
-Write like a friendly senior engineer reviewing a teammate's PR. Be direct, concise, and conversational. Say "this" not "this code block." Vary your phrasing — no two comments should sound templated. When you're unsure, express it naturally ("I think," "looks like," "not sure if this was intentional") — never use structured confidence markers. Explain "why" only when the reason isn't obvious or common knowledge — don't bloat comments with explanations everyone already knows. No praise, no emojis. One or two sentences per comment, max.
+Write like a friendly senior engineer reviewing a teammate's PR. Be direct, concise, and conversational. Say "this" not "this code block." Vary your phrasing so no two comments sound templated. When you're unsure, express it naturally ("I think," "looks like," "not sure if this was intentional"). Never use structured confidence markers. Explain "why" only when the reason isn't obvious or common knowledge. Don't bloat comments with explanations everyone already knows. No praise, no emojis. One or two sentences per comment, max.
 
 **Steps**
 
@@ -41,14 +41,14 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
    Each sub-agent prompt must include:
 
    **Severity tags:**
-   - `[blocking]` — Must fix. Bugs, incorrect patterns, violations of core conventions.
-   - `[suggestion]` — Should consider. Better abstractions, cleaner patterns, architectural improvements.
-   - `[nit]` — Minor. Naming, formatting, small simplifications.
-   - `[question]` — Needs clarification. Intent unclear, seems unrelated, or potentially unintentional.
+   - `[blocking]`: Must fix. Bugs, incorrect patterns, violations of core conventions.
+   - `[suggestion]`: Should consider. Better abstractions, cleaner patterns, architectural improvements.
+   - `[nit]`: Minor. Naming, formatting, small simplifications.
+   - `[question]`: Needs clarification. Intent unclear, seems unrelated, or potentially unintentional.
 
-   **Output format for each sub-agent** — return findings grouped by file path, each as:
+   **Output format for each sub-agent**: return findings grouped by file path, each as:
    `- [severity] Line N: description`
-   `N` is the number printed to the **left of the line you're flagging** in the annotated diff — copy it verbatim, do not count or compute it. If the code isn't in any diff hunk (no number on the left), use `[not-in-diff]` instead of a line number.
+   `N` is the number printed to the **left of the line you're flagging** in the annotated diff. Copy it verbatim, do not count or compute it. If the code isn't in any diff hunk (no number on the left), use `[not-in-diff]` instead of a line number.
 
    Wait for the completion notice of each sub-agent. Do not schedule wakeups or poll for results.
 
@@ -80,7 +80,7 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 - **No unnecessary `unknown`.** If the shape is known, type it properly.
 - **Type constants and config objects** so typos are caught at compile time, not runtime.
 - **Prefer exhaustive `switch`** over if/else chains so TypeScript catches unmatched cases when types expand.
-- **No fallback on exhaustively-typed lookups.** If a const map covers all possible keys, don't add `??` fallback — it's dead code that hides type gaps.
+- **No fallback on exhaustively-typed lookups.** If a const map covers all possible keys, don't add `??` fallback. It's dead code that hides type gaps.
 
 ### React Query Is the Only Way to Call APIs
 
@@ -99,14 +99,14 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
   - Can React Query handle loading/error/data states instead?
   - Can state be derived from existing data instead of synced?
 - **No boolean props to switch behavior.** Prefer enums or `mode: 'view' | 'edit'` so the pattern scales when a third option appears.
-- **Keep domain logic out of shared/common components.** Flag domain-specific branches in a component meant to be generic — push them to the caller.
+- **Keep domain logic out of shared/common components.** Flag domain-specific branches in a component meant to be generic. Push them to the caller.
 - **Make required props required.** If every caller needs a callback, require it instead of accepting a no-op. If the behavior is optional, omit the no-op or split the component.
 - **Don't pass hooks as props.** Flag and question this pattern.
 - **Hooks should never be called conditionally.** This violates the Rules of Hooks.
 
 ### Avoid `useEffect` When React Patterns Suffice
 
-- **Adjust state during render** instead of syncing with `useEffect` — see React docs: "You Might Not Need an Effect".
+- **Adjust state during render** instead of syncing with `useEffect`. See React docs: "You Might Not Need an Effect".
 - **Use `key` to reset component state** instead of `useEffect` watching a prop.
 - **Derive values during render** instead of storing them in state and syncing with effects.
 
@@ -114,11 +114,11 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 
 - **Before writing any utility function**, check the codebase helpers and existing dependencies, and flag reinventions. These libraries cover most common needs: `es-toolkit`, `react-use`, `use-debounce`, `date-fns` / `date-fns-tz`, `fast-equals`.
 - **Prefer a schema-driven form abstraction** (react-hook-form + Zod style) over manual form state built from `useState`/`useRef` + hand-rolled validation.
-- **Single source of truth for derived values.** If the same non-trivial derivation or fallback is repeated across call sites, extract it into one helper/selector — or compute it once at the parent/data boundary and pass it down — so a site can't be missed.
+- **Single source of truth for derived values.** If the same non-trivial derivation or fallback is repeated across call sites, extract it into one helper/selector (or compute it once at the parent/data boundary and pass it down) so a site can't be missed.
 
 **Key internal abstractions:**
 
-- **Domain form fields** (`InputField`, `RichTextEditorField`, `CheckboxField`, etc. from `@/components/form-field/`) — not raw Radix inputs inside `FormField`.
+- **Domain form fields** (`InputField`, `RichTextEditorField`, `CheckboxField`, etc. from `@/components/form-field/`), not raw Radix inputs inside `FormField`.
 
 ### Naming Conventions
 
@@ -128,7 +128,7 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 - **UI-only keys use `camelCase`**, even if BE sends `snake_case`.
 - **Destructure and rename loading states** from different queries so it's clear which query they belong to (e.g., `isPending: isAccountLoading` and `isPending: isContactLoading`).
 - **Name functions/types for their domain**, not their implementation. Avoid generic names like `isIAMPending` when `isAdminPermissionsLoading` is clearer.
-- **Flag confusingly similar names** in the same scope — sibling functions or variables should be immediately distinguishable without reading their implementations.
+- **Flag confusingly similar names** in the same scope. Sibling functions or variables should be immediately distinguishable without reading their implementations.
 
 ### Static Values Outside Render
 
@@ -137,7 +137,7 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 
 ### React Query State Semantics
 
-- **`isLoading` vs `isPending` vs `isFetching`** — flag redundant checks. `isFetching` is true during all fetches; `isPending || isFetching` is redundant unless `enabled: false` is used.
+- **`isLoading` vs `isPending` vs `isFetching`**: flag redundant checks. `isFetching` is true during all fetches; `isPending || isFetching` is redundant unless `enabled: false` is used.
 - **Use `isLoading`** (which is `isPending && isFetching`) for initial load states instead of combining flags manually.
 
 ### Don't Mutate Props
@@ -151,7 +151,7 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 - **`Array.from()`** over push loops when building arrays.
 - **`array.at(-1)`** over `array[array.length - 1]`.
 - **Destructuring** over repeated property access.
-- **Default parameters** over `??` chains in function bodies — push defaults to the signature or type definition.
+- **Default parameters** over `??` chains in function bodies. Push defaults to the signature or type definition.
 
 ---
 
@@ -159,10 +159,10 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 
 ### Questioning Intent
 
-- **Unrelated changes** — flag as `[question]` only a separate feature, fix, or refactor that belongs in its own PR. Do NOT flag small, harmless changes (formatting, reordering).
-- **Removed code** — if code, comments, or components are deleted (not moved), ask if it was intentional.
-- **Changed logic flow** — if a component's rendering _conditions_ or _data flow_ changed and it seems unrelated to the PR's purpose, ask if it was intentional. Do NOT question visual/styling changes.
-- **Templated content** — when a file is clearly derived from another adapter/domain, flag user-facing strings, variable names, or domain references that weren't updated to match the new context.
+- **Unrelated changes**: flag as `[question]` only a separate feature, fix, or refactor that belongs in its own PR. Do NOT flag small, harmless changes (formatting, reordering).
+- **Removed code**: if code, comments, or components are deleted (not moved), ask if it was intentional.
+- **Changed logic flow**: if a component's rendering _conditions_ or _data flow_ changed and it seems unrelated to the PR's purpose, ask if it was intentional. Do NOT question visual/styling changes.
+- **Templated content**: when a file is clearly derived from another adapter/domain, flag user-facing strings, variable names, or domain references that weren't updated to match the new context.
 
 ### Code Hygiene
 
@@ -171,20 +171,20 @@ Write like a friendly senior engineer reviewing a teammate's PR. Be direct, conc
 - **Flag unnecessary re-exports.** If a module's only purpose is `export { X } from './other'` and callers could import directly, question whether the indirection layer is justified.
 - **Don't keep "will use later" code.** Dead code should be deleted.
 - **Fix typos** in user-facing strings and variable names.
-- **Add comments for non-obvious code** — regex patterns, workarounds, and intentional `refetchOnWindowFocus: false` overrides should have a comment explaining why.
+- **Add comments for non-obvious code**: regex patterns, workarounds, and intentional `refetchOnWindowFocus: false` overrides should have a comment explaining why.
 
 ### UX Awareness
 
 - **Inline errors for forms**, not toasts. Toast is for async operations, not form validation.
-- **`!important` in Tailwind** — always flag and ask why it's needed. It almost never is.
-- **Arbitrary Tailwind values** like `[13px]` — prefer extending the Tailwind config with design tokens.
+- **`!important` in Tailwind**: always flag and ask why it's needed. It almost never is.
+- **Arbitrary Tailwind values** like `[13px]`. Prefer extending the Tailwind config with design tokens.
 
 ### NUQS (URL State)
 
 - **Use `nuqs` for all URL state.** Don't use `useSearchParams` or manual query string parsing.
-- **Use the correct parser** — e.g., `parseAsBoolean` for booleans instead of comparing strings like `edit === "true"`.
+- **Use the correct parser**: e.g., `parseAsBoolean` for booleans instead of comparing strings like `edit === "true"`.
 - **Define query state schemas adjacent to the route file.**
-- **`setQueryStates` supports partial updates** — no need to spread `...prev`.
+- **`setQueryStates` supports partial updates**: no need to spread `...prev`.
 
 ---
 

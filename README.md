@@ -16,15 +16,15 @@ All skills are user-invoked only (`disable-model-invocation: true`).
 
 ### PR review workflow
 
-- **pr-review** — Review a PR against my personal review standards using parallel sub-agents, merge and deduplicate findings, then post them as a GitHub review.
-- **update-pr-review** — Learn from PR comments to discover gaps in the `pr-review` rules and propose targeted updates.
+- **pr-review**: Review a PR against my personal review standards using parallel sub-agents, merge and deduplicate findings, then post them as a GitHub review.
+- **update-pr-review**: Learn from PR comments to discover gaps in the `pr-review` rules and propose targeted updates.
 
 These encode opinionated frontend (TypeScript / React / React Query) review standards. Read each `SKILL.md` and adapt it to your own stack.
 
 ### Other
 
-- **how** — Explore and explain "how does X work?" questions. Produces architectural explanations with optional critique mode for identifying structural issues. Adapted from [cursor/plugins](https://github.com/cursor/plugins/tree/HEAD/pstack/skills/how).
-- **finishing-touch** — Apply finishing touches to all changes in the current branch. Auto-fix mechanical issues, tighten unnecessary code, flag judgment calls, and verify nothing was broken.
+- **how**: Explore and explain "how does X work?" questions. Produces architectural explanations with optional critique mode for identifying structural issues. Adapted from [cursor/plugins](https://github.com/cursor/plugins/tree/HEAD/pstack/skills/how).
+- **finishing-touch**: Apply finishing touches to all changes in the current branch. Auto-fix mechanical issues, tighten unnecessary code, flag judgment calls, and verify nothing was broken.
 
 ## Local development
 

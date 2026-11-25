@@ -4,7 +4,7 @@ set -euo pipefail
 # Symlinks every skill in this repo into the local agent skill directories so
 # this working copy is the live source of truth. Edit a SKILL.md here and it is
 # instantly live in your agents; `git push` publishes it. Do NOT `npx skills add`
-# your own repo on this machine — that replaces these symlinks with frozen copies.
+# your own repo on this machine. That replaces these symlinks with frozen copies.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 AGENTS_DIR="$HOME/.agents/skills"   # neutral hub, read by every agent
