@@ -2,16 +2,25 @@
 
 ## skills.sh
 
-```bash
-npx skills add vercel-labs/agent-browser -g -y --skill agent-browser
-npx skills add jakubkrehel/skills -g -y --skill better-layout better-writing
-npx skills add mattpocock/skills -g -y --skill domain-modeling grill-me grill-with-docs grilling handoff retro teach writing-for-agents
-npx skills add ibelick/skills -g -y --skill extract-taste
-npx skills add pbakaus/impeccable -g -y --skill impeccable
-npx skills add GoogleChrome/modern-web-guidance -g -y --skill modern-web-guidance
-npx skills add cursor/plugins -g -y --skill reframe
-npx skills add humanlayer/skills -g -y --skill show-me
-```
+Install each with `npx skills add <source> -g -y --skill <name>`.
+
+| Skill | Source | Use |
+| --- | --- | --- |
+| agent-browser | vercel-labs/agent-browser | Drives a real browser to check, record and debug UI changes. |
+| better-layout | jakubkrehel/skills | Fixes grouping, alignment and responsive structure in a UI. |
+| better-writing | jakubkrehel/skills | Writes and reviews UI copy: labels, errors, empty states. |
+| domain-modeling | mattpocock/skills | Keeps the project glossary and ADRs current as terms change. |
+| extract-taste | ibelick/skills | Turns a visual reference into palette, type and key elements to build from. |
+| grill-me | mattpocock/skills | Short alias that starts a `grilling` session. |
+| grill-with-docs | mattpocock/skills | Grills a plan and writes the glossary and ADRs during the session. |
+| grilling | mattpocock/skills | Stress-tests a plan or design one question at a time before I build it. |
+| handoff | mattpocock/skills | Compacts a long chat into a document for a fresh session. |
+| modern-web-guidance | GoogleChrome/modern-web-guidance | Gives current HTML, CSS and browser API practices. |
+| reframe | cursor/plugins | Gives me the expert terms for what I build, then rewrites my description with them. |
+| retro | mattpocock/skills | Reviews a coding session to find what to change in my setup. |
+| show-me | humanlayer/skills | Explains a topic with diagrams and small HTML artifacts. |
+| teach | mattpocock/skills | Teaches me a concept in lessons inside the current workspace. |
+| writing-for-agents | mattpocock/skills | Guides how I write skills and `AGENTS.md` files. |
 
 ## This repo
 
@@ -21,6 +30,14 @@ Use the script, not `npx skills add`. The script links the skills, so edits here
 git clone https://github.com/satejbidvai/skills.git ~/Work/Personal/skills
 ~/Work/Personal/skills/scripts/link-skills.sh
 ```
+
+### Required by this repo
+
+The skills in this repo use these skills. Install them with `npx skills add <source> -g -y --skill <name>`.
+
+| Skill | Source | Used by |
+| --- | --- | --- |
+| impeccable | pbakaus/impeccable | `finishing-touch` reads `reference/clarify.md` for its Copy Agent. |
 
 ## Other sources
 
