@@ -1,5 +1,6 @@
 ---
 name: how
+description: Explains how a part of the codebase works. Critique mode also finds architectural issues.
 disable-model-invocation: true
 ---
 

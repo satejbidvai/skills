@@ -1,5 +1,6 @@
 ---
 name: update-pr-review
+description: Learns from the comments on a reviewed PR and proposes updates to the pr-review rules.
 disable-model-invocation: true
 ---
 

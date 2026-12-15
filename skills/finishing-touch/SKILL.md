@@ -1,5 +1,6 @@
 ---
 name: finishing-touch
+description: Final pass on the current branch. Applies small fixes and asks about larger ones.
 disable-model-invocation: true
 ---
 

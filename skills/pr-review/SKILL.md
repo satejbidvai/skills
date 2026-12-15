@@ -1,5 +1,6 @@
 ---
 name: pr-review
+description: Reviews a GitHub PR against my review standards and posts the findings as a review.
 disable-model-invocation: true
 ---
 
